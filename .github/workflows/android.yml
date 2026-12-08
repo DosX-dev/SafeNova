@@ -37,18 +37,8 @@ jobs:
           npx cap init "SafeNova" "com.dosx.safenova" --web-dir "SafeNova/src"
           npx cap add android
 
-      - name: Fix Kotlin & Setup Signing
+      - name: Setup Signing
         run: |
-          cat << 'EOF' >> android/app/build.gradle
-          configurations.all {
-              resolutionStrategy {
-                  force 'org.jetbrains.kotlin:kotlin-stdlib:1.8.22'
-                  force 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22'
-                  force 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22'
-              }
-          }
-          EOF
-          
           sed -i 's/release {/release {\n            signingConfig signingConfigs.debug/g' android/app/build.gradle
 
       - name: Build Release APK
