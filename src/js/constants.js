@@ -245,7 +245,7 @@ function getFolderSVG(color) {
 const ARCHIVE_EXTENSIONS = [
     'zip', 'rar', 'gz', '7z', 'tar', 'stk', 'itk', 'ltk', 'jtk',
     'arj', 'deb', 'iso', 'cso', 'rpm', 'pkg', 'appx', 'msix',
-    'pak', 'msu'
+    'pak', 'msu', 'adf'
 ];
 
 function getFileIconSVG(mime, name) {
